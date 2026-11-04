@@ -46,6 +46,11 @@ systemctl --user start hyprpolkitagent
 
 sleep 2
 
+# #TAG_TEMP_HYPRLAND_RT TEMPORARY: workaround for a Hyprland bug, remove once it is fixed upstream.
+# Hyprland gets SIGKILLed (RLIMIT_RTTIME) under SCHED_RR when an HDMI display reconnects or DPMS cycles.
+# Switch it back to normal scheduling. https://github.com/hyprwm/Hyprland/discussions/16648
+chrt -o -R -p 0 $(pgrep -x Hyprland)
+
 # Bar
 launch waybar
 # Background
