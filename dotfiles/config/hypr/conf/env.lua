@@ -18,12 +18,14 @@ hl.env("GTK_USE_PORTAL", "1")
 hl.env("KITTY_ENABLE_WAYLAND", "1")
 
 -- #TAG_LINUX_THEME
--- GTK: forza tema Mojave-Dark (oltre ai settings.ini)
-hl.env("GTK_THEME", "Mojave-Dark")
+-- GTK: niente GTK_THEME. Lo riceve solo chi parte da Hyprland, non le app avviate
+-- da D-Bus (es. File Roller), quindi lo stesso programma si apriva a volte col
+-- tema e a volte senza. GTK3 prende il tema da settings.ini/gsettings, GTK4
+-- (libadwaita) da ~/.config/gtk-4.0/gtk.css se presente.
 hl.env("GTK_APPLICATION_PREFER_DARK_THEME", "1")
 -- Tema/icone/dark mode stanno in dconf (non in un file): le riapplico a ogni avvio, costa nulla
 hl.exec_cmd([[
-  gsettings set org.gnome.desktop.interface gtk-theme 'Mojave-Dark' &&
+  gsettings set org.gnome.desktop.interface gtk-theme '{{@@ GTK_THEME @@}}' &&
   gsettings set org.gnome.desktop.interface icon-theme 'Tela-dark' &&
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 ]])

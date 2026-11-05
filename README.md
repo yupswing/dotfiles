@@ -157,7 +157,7 @@ Also needed by the bar and the keybindings
 - paru ibm-plex
 - paru bibata
 - paru tela
-- paru mojave-gtk-theme-git
+- paru whitesur-gtk-theme-git (name in `GTK_THEME` of `config.yaml`, GTK4 linked by the `gtk4` action)
 
 ## Shortcuts
 

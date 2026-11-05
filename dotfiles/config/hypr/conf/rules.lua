@@ -193,20 +193,23 @@ hl.window_rule({
   pin = true,
 })
 
--- Float, center
+-- Float, center (il terzo campo, facoltativo, impone la dimensione all'apertura:
+-- senza, la dimensione la sceglie l'app)
 local floating = {
-  simplenote = "^(Simplenote|simplenote)$",
-  pavucontrol = "^(Pavucontrol|pavucontrol|org.pulseaudio.pavucontrol)$",
-  seahorse = "^(Seahorse|seahorse)$",
-  nemo = "^(Nemo|nemo)$",
-  ["file-roller"] = "^(file-roller)$",
-  lxappearance = "^(Lxappearance|lxappearance)$",
-  blueman = "^(blueman-manager)$",
+  { "simplenote", "^(Simplenote|simplenote)$" },
+  { "pavucontrol", "^(Pavucontrol|pavucontrol|org.pulseaudio.pavucontrol)$" },
+  { "seahorse", "^(Seahorse|seahorse)$" },
+  { "nemo", "^(Nemo|nemo)$" },
+  { "file-roller", "^(file-roller|org.gnome.FileRoller)$", "1280 960" },
+  { "lxappearance", "^(Lxappearance|lxappearance)$" },
+  { "blueman", "^(blueman-manager)$" },
+  { "bitwarden", "^(Bitwarden|bitwarden)$", "1280 960" },
   -- estensione Chrome: la classe è chrome-<id estensione>-<profilo>
-  bitwarden = "^chrome-nngceckbapebfimnlniiiahkandclblb-.*$",
+  { "bitwarden-chrome", "^chrome-nngceckbapebfimnlniiiahkandclblb-.*$" },
 }
 
-for name, class in pairs(floating) do
+for _, app in ipairs(floating) do
+  local name, class, size = app[1], app[2], app[3]
   hl.window_rule({
     name = "float-" .. name,
     match = {
@@ -214,6 +217,7 @@ for name, class in pairs(floating) do
     },
     float = true,
     center = true,
+    size = size,
   })
 end
 
