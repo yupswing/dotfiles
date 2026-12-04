@@ -45,3 +45,13 @@ hl.config({
     force_zero_scaling = true,
   },
 })
+
+-- Niente passaggio automatico a HDR quando una finestra va a tutto schermo
+-- (es. video in Chrome): introduce latenza e non serve.
+-- 0 = off, 1 = HDR (default), 2 = HDR con i valori dell'EDID
+-- Doc: https://wiki.hypr.land/Configuring/Basics/Variables/#render
+hl.config({
+  render = {
+    cm_auto_hdr = 0,
+  },
+})
