@@ -8,5 +8,10 @@
 
 LINKERS_DIR="~/.scripts"
 
-alias yl="python3 $LINKERS_DIR/yarn_linker.py"
-alias bl="python3 $LINKERS_DIR/bundler_linker.py"
+alias yld="python3 $LINKERS_DIR/yarn_linker.py list"
+alias yll="python3 $LINKERS_DIR/yarn_linker.py link"
+alias ylu="python3 $LINKERS_DIR/yarn_linker.py unlink"
+
+alias bld="python3 $LINKERS_DIR/bundler_linker.py list"
+alias bll="python3 $LINKERS_DIR/bundler_linker.py link"
+alias blu="python3 $LINKERS_DIR/bundler_linker.py unlink"
